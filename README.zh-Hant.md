@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="./README.md">English</a> · <strong>繁體中文</strong> · <a href="./SPEC.md">完整技術規格（Spec v2）</a> · <a href="https://jackz.ai/verify">獨立離線驗證器（JACKZ.AI）</a>
+  <a href="./README.md">English</a> · <a href="./README.ja.md">日本語</a> · <strong>繁體中文</strong> · <a href="./SPEC.md">完整技術規格（Spec v2）</a> · <a href="https://jackz.ai/verify">獨立離線驗證器（JACKZ.AI）</a>
 </p>
 
 # CARDZ × Sui：後量子可驗證公平隨機數標準（Spec v2）

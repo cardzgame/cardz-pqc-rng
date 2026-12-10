@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <strong>English</strong> · <a href="./README.zh-Hant.md">繁體中文</a> · <a href="./SPEC.md">Full Spec (v2)</a> · <a href="https://jackz.ai/verify">Live Zero-Upload Verifier</a>
+  <strong>English</strong> · <a href="./README.ja.md">日本語</a> · <a href="./README.zh-Hant.md">繁體中文</a> · <a href="./SPEC.md">Full Spec (v2)</a> · <a href="https://jackz.ai/verify">Live Zero-Upload Verifier</a>
 </p>
 
 <p align="center">
@@ -208,6 +208,7 @@ Open [`verifier/index.html`](./verifier/index.html) directly in any modern brows
 ```text
 cardz-pqc-rng/
 ├── SPEC.md                        # Formal Spec v2 cryptographic & Sui PTB architecture specification
+├── README.ja.md                   # Japanese documentation (日本語)
 ├── README.zh-Hant.md              # Traditional Chinese documentation (繁體中文)
 ├── assets/brand/                  # Official CARDZ × Sui vector logos (dark & light mode)
 ├── vectors/spec-v2-vectors.json   # Official Spec v2 (incl. ML-DSA-65), Spec v1, Pick, Ranges, Threshold vectors
