@@ -1,0 +1,46 @@
+{
+  "name": "@cardz/pqc-rng",
+  "version": "2.0.0",
+  "description": "CARDZ x Sui Post-Quantum Verifiable RNG (Spec v2): deterministic SHA-512/HMAC-SHA512 + NIST FIPS 204 (ML-DSA-65) fairness SDK, Lucky Bag/Oripa CLI, and zero-upload verifier.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/cardzgame/cardz-pqc-rng",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cardzgame/cardz-pqc-rng.git"
+  },
+  "keywords": [
+    "post-quantum",
+    "pqc",
+    "rng",
+    "provably-fair",
+    "ml-dsa-65",
+    "fips-204",
+    "sha-512",
+    "hmac-sha512",
+    "sui",
+    "cardz",
+    "lucky-bag",
+    "oripa",
+    "ichiban-kuji",
+    "gacha",
+    "tcg"
+  ],
+  "exports": {
+    ".": "./packages/js/index.mjs",
+    "./lucky-bag": "./packages/js/lucky-bag.mjs",
+    "./mldsa65": "./packages/js/vendor/pqc-mldsa65.mjs"
+  },
+  "bin": {
+    "cardz-rng": "./bin/cardz-rng.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "demo:lucky-bag": "node examples/lucky-bag-demo.mjs",
+    "check:vectors": "node bin/cardz-rng.mjs vectors",
+    "check:sanitization": "node scripts/check-sanitization.mjs"
+  }
+}

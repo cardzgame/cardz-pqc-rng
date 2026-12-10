@@ -1,0 +1,17 @@
+CARDZ x Sui Post-Quantum Verifiable RNG (Spec v2)
+Copyright 2026 CARDZ / Jackz Intelligent Technology Co., Ltd.
+
+This product includes software developed under the CARDZ x Sui technical
+collaboration.
+
+Third-party components:
+- @noble/post-quantum (NIST FIPS 204 ML-DSA-65 verification bundle)
+  Copyright (c) 2024 Paul Miller (paulmillr.com)
+  Licensed under the MIT License.
+- @noble/curves (utilities bundled with @noble/post-quantum)
+  Copyright (c) 2022 Paul Miller (paulmillr.com)
+  Licensed under the MIT License.
+
+Trademarks:
+- "CARDZ" and the CARDZ logo are trademarks of Jackz Intelligent Technology Co., Ltd.
+- "Sui" and the Sui droplet logo are trademarks of Mysten Labs, Inc.
