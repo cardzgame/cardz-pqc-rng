@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/brand/header-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/brand/header-light.svg" />
-    <img src="assets/brand/header-dark.svg" alt="CARDZ × Sui 耐量子・検証可能な抽選システム（Spec v2）" width="100%" />
+    <img src="assets/brand/header-light.svg" alt="CARDZ × Sui 耐量子・検証可能な抽選システム（Spec v2）" width="100%" />
   </picture>
 </p>
 
@@ -18,9 +18,9 @@
   <img src="https://img.shields.io/badge/Dependencies-Zero%20Runtime%20Deps-22C55E.svg" alt="Zero Runtime Dependencies" />
 </p>
 
-# CARDZ × Sui — 耐量子・検証可能な公平乱数標準（Spec v2）
+# CARDZ × Sui：耐量子・検証可能な公平乱数標準（Spec v2）
 
-**CARDZ（`cardzgame`）と Sui の技術連携第一弾として共同開発された**、オンラインオリパ・福袋・一番くじ・ブラインドボックス・ガチャ・進化ドライブ（カードアップグレード）向けの世界初となる **耐量子（ポスト量子）・検証可能な抽選システム（Spec v2）** のオープンソース実装リポジトリです。
+**CARDZ（`cardzgame`）と Sui の技術連携第一弾として共同開発された**、オンラインオリパ・福袋・ブラインドボックス・ガチャ・パック開封・進化ドライブ（カードアップグレード）向けの世界初となる **耐量子（ポスト量子）・検証可能な抽選システム（Spec v2）** のオープンソース実装リポジトリです。
 
 暗号仕様、JavaScript／Python／PHP の参照実装（ランタイム依存ゼロ）、公式テストベクトル、福袋抽選デモ CLI、およびサーバー送信ゼロのブラウザ検証ツールをすべて公開しています。
 
@@ -30,35 +30,13 @@
 
 ## 共同研究開発パートナー
 
-<table align="center">
-  <tr>
-    <td align="center" width="320">
-      <a href="https://www.cardz.game/jp">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cardz-logo-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="assets/brand/cardz-logo-light.svg" />
-          <img src="assets/brand/cardz-logo-dark.svg" alt="CARDZ" height="62" />
-        </picture>
-      </a>
-      <br />
-      <strong>CARDZ（<code>cardzgame</code>）</strong><br />
-      <sub>鑑定トレカ・オンラインオリパ・福袋および検証可能RNG基盤</sub>
-    </td>
-    <td align="center" width="60"><strong>×</strong></td>
-    <td align="center" width="320">
-      <a href="https://sui.io/">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/brand/sui-logo-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="assets/brand/sui-logo-light.svg" />
-          <img src="assets/brand/sui-logo-dark.svg" alt="Sui" height="58" />
-        </picture>
-      </a>
-      <br />
-      <strong>Sui</strong><br />
-      <sub>高スループット Sui PTB オンチェーン透明性インフラ</sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/partners-ja-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/brand/partners-ja-light.svg" />
+    <img src="assets/brand/partners-ja-light.svg" alt="CARDZ（cardzgame）× Sui 共同研究開発パートナー" width="100%" />
+  </picture>
+</p>
 
 ---
 
@@ -75,7 +53,7 @@
 
 ---
 
-## 福袋・オンラインオリパ・一番くじでの動作フロー
+## 福袋・オンラインオリパでの動作フロー
 
 トレカショップ、オリパ事業者、コレクティブルプラットフォームは、以下の 4 ステップでブロックチェーン遅延ゼロの検証可能な福袋・オリパ抽選を導入できます。
 
@@ -86,8 +64,7 @@
    pq_sig（任意）    = ML-DSA-65.Sign("JACKZ-FAIR-V2:{server_seed_hash}:{pq_ts}")
 
 2. 賞品プール・排出重みの公開（Publish Pool）
-   開封前に各賞のラインナップと整数重みを公開（例：S賞=1, A賞=4, B賞=20, C賞=75）
-   在庫が減る一番くじ・数量限定福袋では、1枚引く時点の残り枚数を重みとして記録
+   開封前に各賞のラインナップと整数重み（例：S賞=1, A賞=4, B賞=20, C賞=75）または確率区間を公開
 
 3. 決定論的ローカル抽選（Zero-Latency Roll & Pick・モジュロバイアスゼロ）
    block  = HMAC-SHA512(key = server_seed, message = "{client_seed}:{nonce}:{floor(draw / 16)}")
@@ -153,11 +130,11 @@ node bin/cardz-rng.mjs audit-packet \
 
 ---
 
-## 対応する 13 種類の抽選・アップグレード形式
+## 対応する抽選・アップグレード形式
 
 | 方式 | 対応ジャンル | 計算ロジック |
 |---|---|---|
-| **重み／確率区間抽選（`Pick`）** | **福袋（Lucky Bag）**、**オンラインオリパ（Oripa）**、**一番くじ（Ichiban Kuji）**、**ガチャ（Gacha）**、**ブラインドボックス**、**ガシャポン**、**ミステリーボックス**、**パック開封**、**ボックスブレイク**、**抽選販売（Raffle）**、**イベント抽選** | 整数重みによる厳密マッピング、または小数第6位までの確率区間マッピング |
+| **重み／確率区間抽選（`Pick`）** | **福袋（Lucky Bag）**、**オンラインオリパ（Oripa）**、**ガチャ（Gacha）**、**ブラインドボックス**、**ガシャポン**、**ミステリーボックス**、**パック開封**、**抽選販売（Raffle）**、**イベント抽選** | 整数重みによる厳密マッピング、または小数第6位までの確率区間マッピング |
 | **成功／失敗判定（`Threshold`）** | **進化ドライブ（Card Upgrade）**、**強化（Enhancement）** | `roll < threshold`（厳密分数演算）。CARDZ では毎時 **Sui PTB** により Sui メインネットへ記録 |
 
 ---
@@ -167,7 +144,7 @@ node bin/cardz-rng.mjs audit-packet \
 暗号的な公平性には「数理的に証明できる範囲」と「運用面で併せて確認すべき事項」を明確に区別することが不可欠です。
 
 - **検証で証明できること：** 入力された `Server Seed`、`Client Seed`、`Nonce` から `HMAC-SHA512`（`Spec v2`）または `HMAC-SHA256`（`Spec v1`）で同一の Roll・当選結果が算出されること、`Server Seed` が事前ハッシュと一致すること、および `ML-DSA-65` 署名がある場合は公開鍵による正当な署名であること。
-- **別途確認が必要なこと：** `server_seed_hash` が抽選前に公開・記録されていたこと（ユーザー自身の保存や Sui オンチェーン記録など）、事前公開の賞品重み・一番くじ残り枚数の正確性、`batch-verify` による Nonce の連続性、および実物カードの保管・発送実績。
+- **別途確認が必要なこと：** `server_seed_hash` が抽選前に公開・記録されていたこと（ユーザー自身の保存や Sui オンチェーン記録など）、事前公開の賞品重み・確率表の正確性、`batch-verify` による Nonce の連続性、および実物カードの保管・発送実績。
 
 ---
 

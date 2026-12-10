@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/brand/header-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/brand/header-light.svg" />
-    <img src="assets/brand/header-dark.svg" alt="CARDZ × Sui — Post-Quantum Verifiable RNG (Spec v2)" width="100%" />
+    <img src="assets/brand/header-light.svg" alt="CARDZ × Sui — Post-Quantum Verifiable RNG (Spec v2)" width="100%" />
   </picture>
 </p>
 
@@ -18,9 +18,9 @@
   <img src="https://img.shields.io/badge/Dependencies-Zero%20Runtime%20Deps-22C55E.svg" alt="Zero Runtime Dependencies" />
 </p>
 
-# CARDZ × Sui — Post-Quantum Verifiable RNG (`Spec v2`)
+# CARDZ × Sui: Post-Quantum Verifiable RNG (Spec v2)
 
-**Co-developed by CARDZ (`cardzgame`) and Sui** as step one of our technical collaboration, this repository open-sources the **Post-Quantum Verifiable RNG (`Spec v2`)** protocol, reference SDKs (JavaScript, Python, PHP), official test vectors, and an offline browser verifier built for **Lucky Bags (福袋), Oripa, Ichiban Kuji, Blind Boxes, Gacha, Pack Opening, and Card Upgrader**.
+**Co-developed by CARDZ (`cardzgame`) and Sui** as step one of our technical collaboration, this repository open-sources the **Post-Quantum Verifiable RNG (`Spec v2`)** protocol, reference SDKs (JavaScript, Python, PHP), official test vectors, and an offline browser verifier built for **Lucky Bags (福袋), Oripa, Blind Boxes, Gacha, Pack Opening, and Card Upgrader**.
 
 Most online Lucky Bag and digital pack platforms run black-box RNGs—or legacy `SHA-256` schemes designed before NIST standardized post-quantum cryptography. **Spec v2** delivers instant, zero-latency local randomness for consumer experiences while upgrading cryptographic fairness commitments to post-quantum security and anchoring Card Upgrader outcomes onto **Sui mainnet** every hour via **Sui Programmable Transaction Blocks (PTBs)**.
 
@@ -28,35 +28,13 @@ Most online Lucky Bag and digital pack platforms run black-box RNGs—or legacy 
 
 ## Technical Co-Development Partners
 
-<table align="center">
-  <tr>
-    <td align="center" width="320">
-      <a href="https://www.cardz.game/">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cardz-logo-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="assets/brand/cardz-logo-light.svg" />
-          <img src="assets/brand/cardz-logo-dark.svg" alt="CARDZ" height="62" />
-        </picture>
-      </a>
-      <br />
-      <strong>CARDZ (<code>cardzgame</code>)</strong><br />
-      <sub>Graded Collectibles, Lucky Bag &amp; Verifiable Fairness Engine</sub>
-    </td>
-    <td align="center" width="60"><strong>×</strong></td>
-    <td align="center" width="320">
-      <a href="https://sui.io/">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/brand/sui-logo-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="assets/brand/sui-logo-light.svg" />
-          <img src="assets/brand/sui-logo-dark.svg" alt="Sui" height="58" />
-        </picture>
-      </a>
-      <br />
-      <strong>Sui</strong><br />
-      <sub>High-Throughput Sui PTB Onchain Transparency Infrastructure</sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/partners-en-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/brand/partners-en-light.svg" />
+    <img src="assets/brand/partners-en-light.svg" alt="CARDZ (cardzgame) × Sui Co-Development Partners" width="100%" />
+  </picture>
+</p>
 
 ---
 
@@ -75,7 +53,7 @@ Most online Lucky Bag and digital pack platforms run black-box RNGs—or legacy 
 
 ## How It Works for Lucky Bags (福袋) & Blind Boxes
 
-Any shop, marketplace, or online card platform can integrate **Spec v2** to run provably fair **Lucky Bags, Oripa, Ichiban Kuji, Gacha, or Mystery Boxes** with zero per-draw blockchain latency:
+Any shop, marketplace, or online card platform can integrate **Spec v2** to run provably fair **Lucky Bags, Oripa, Gacha, Blind Boxes, or Mystery Boxes** with zero per-draw blockchain latency:
 
 ```text
 1. COMMIT (Before Draw)
@@ -84,8 +62,7 @@ Any shop, marketplace, or online card platform can integrate **Spec v2** to run 
    pq_sig (opt.)    = ML-DSA-65.Sign("JACKZ-FAIR-V2:{server_seed_hash}:{pq_ts}")
 
 2. PUBLISH PRIZE POOL
-   Publish exact tier weights (e.g., S=1, A=4, B=20, C=75) before customers open bags.
-   For depleting Ichiban Kuji / finite Lucky Bags, publish remaining counts per draw.
+   Publish exact tier weights (e.g., S=1, A=4, B=20, C=75) or 6-decimal probability ranges before customers open bags.
 
 3. DETERMINISTIC LOCAL DRAW (Zero Modulo Bias, Pure Integer Math)
    block  = HMAC-SHA512(key = server_seed, msg = "{client_seed}:{nonce}:{floor(draw / 16)}")
@@ -194,11 +171,11 @@ Open [`verifier/index.html`](./verifier/index.html) directly in any modern brows
 
 ---
 
-## Supported Draw Types (13 Modes)
+## Supported Draw Types
 
 | Category | Draw Types | Method |
 |---|---|---|
-| **Weighted / Finite Pools** | **Lucky Bag (福袋)**, **Oripa**, **Ichiban Kuji**, **Gacha**, **Blind Box**, **Gashapon**, **Mystery Box**, **Pack Opening**, **Box Break**, **Raffle**, **Lucky Draw** | `Pick` (integer weights or 6-decimal probability ranges) |
+| **Weighted / Range Pools** | **Lucky Bag (福袋)**, **Oripa**, **Gacha**, **Blind Box**, **Gashapon**, **Mystery Box**, **Pack Opening**, **Raffle**, **Lucky Draw** | `Pick` (integer weights or 6-decimal probability ranges) |
 | **Pass / Fail** | **Card Upgrade**, **Enhancement** | `Threshold` (`roll < threshold`, exact fraction math; hourly **Sui PTB** mainnet records on CARDZ) |
 
 ---

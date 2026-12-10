@@ -10,7 +10,7 @@
 ## 1. Design Goals
 
 1. **Post-Quantum Security Margin:** Protect pre-draw hash commitments against Grover's quantum search algorithm ($O(\sqrt{N})$) by upgrading to 512-bit `SHA-512` / `HMAC-SHA512` (maintaining 256-bit effective post-quantum security), and protect commitment authenticity against Shor's algorithm forgery via **NIST FIPS 204 (`ML-DSA-65`)** module-lattice digital signatures.
-2. **Zero Per-Draw Latency:** Derive every draw locally in microseconds using standard cryptographic primitives so consumer experiences (Lucky Bags, Oripa, Ichiban Kuji, Blind Boxes, Gacha, Pack Opening, Card Upgrader) feel instantaneous.
+2. **Zero Per-Draw Latency:** Derive every draw locally in microseconds using standard cryptographic primitives so consumer experiences (Lucky Bags, Oripa, Blind Boxes, Gacha, Pack Opening, Card Upgrader) feel instantaneous.
 3. **Zero Floating-Point Drift & Zero Modulo Bias:** Use exact arbitrary-precision integers / exact fractions (`BigInt` / `Fraction` / `bcmath`) across every mapping function so JavaScript, Python, PHP, and browser implementations agree bit-for-bit.
 4. **Sui PTB Onchain Transparency:** Batch high-value Card Upgrader RNG results onto **Sui mainnet** every hour using Sui Programmable Transaction Blocks (PTBs) for immutable public auditability.
 5. **Zero-Trust Offline Auditability:** Any user can recalculate any round inside their browser (`0 bytes` uploaded) or paste a generated **AI Audit** packet into ChatGPT, Claude, or Gemini for independent Python recalculation.
@@ -75,7 +75,7 @@ Spec v1 (8 draws per 32-byte block, legacy):
 
 Let $S = 2^{32} = 4,294,967,296$.
 
-### 3.1 Weighted `Pick` (Lucky Bag / Oripa / Ichiban Kuji / Gacha / Blind Box / Pack Opening)
+### 3.1 Weighted `Pick` (Lucky Bag / Oripa / Gacha / Blind Box / Pack Opening)
 
 Given positive integer weights $w_0, w_1, \dots, w_{k-1}$ with total $W = \sum_{i=0}^{k-1} w_i > 0$:
 
@@ -86,7 +86,6 @@ result = smallest index i such that sum(w_0 .. w_i) > ticket
 
 - Uses exact arbitrary-precision integers (`roll * W` can exceed $2^{53}$).
 - Avoids modulo bias: the number of 32-bit rolls mapped to each ticket differs by at most 1 out of $2^{32}$.
-- For depleting pools (**Ichiban Kuji** / finite **Lucky Bags**), platforms publish the remaining tier counts at the exact moment each ticket is drawn.
 - For multi-card **Pack Opening** (e.g., 5 slots × 2 tiers = 10 draws), all draws share one `nonce` with consecutive `draw` indices `0..9`, fitting inside a single `Spec v2` HMAC-SHA512 block (`0..15`).
 
 ### 3.2 `Pick` by Probability Ranges

@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/brand/header-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/brand/header-light.svg" />
-    <img src="assets/brand/header-dark.svg" alt="CARDZ × Sui 後量子可驗證公平隨機數標準（Spec v2）" width="100%" />
+    <img src="assets/brand/header-light.svg" alt="CARDZ × Sui 後量子可驗證公平隨機數標準（Spec v2）" width="100%" />
   </picture>
 </p>
 
@@ -20,35 +20,13 @@
 
 ## 技術合作研發夥伴
 
-<table align="center">
-  <tr>
-    <td align="center" width="320">
-      <a href="https://www.cardz.game/">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cardz-logo-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="assets/brand/cardz-logo-light.svg" />
-          <img src="assets/brand/cardz-logo-dark.svg" alt="CARDZ" height="62" />
-        </picture>
-      </a>
-      <br />
-      <strong>CARDZ（<code>cardzgame</code>）</strong><br />
-      <sub>評級收藏卡、線上福袋及公平驗證引擎</sub>
-    </td>
-    <td align="center" width="60"><strong>×</strong></td>
-    <td align="center" width="320">
-      <a href="https://sui.io/">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/brand/sui-logo-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="assets/brand/sui-logo-light.svg" />
-          <img src="assets/brand/sui-logo-dark.svg" alt="Sui" height="58" />
-        </picture>
-      </a>
-      <br />
-      <strong>Sui</strong><br />
-      <sub>高效能 Sui PTB 鏈上透明紀錄基礎設施</sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/partners-zh-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/brand/partners-zh-light.svg" />
+    <img src="assets/brand/partners-zh-light.svg" alt="CARDZ（cardzgame）× Sui 技術合作研發夥伴" width="100%" />
+  </picture>
+</p>
 
 ---
 
@@ -76,8 +54,7 @@
   可選加簽 NIST FIPS 204（ML-DSA-65）後量子簽章
 
 步驟 2｜公開福袋獎池與權重（Publish Pool）
-  顧客下單前公開各等級獎品與整數權重（例如：S 賞 1 / A 賞 4 / B 賞 20 / C 賞 75）
-  若是有限庫存的一番賞或限量福袋，每抽記錄當下剩餘張數權重
+  顧客下單前公開各等級獎品與整數權重（例如：S 賞 1 / A 賞 4 / B 賞 20 / C 賞 75）或小數機率區間
 
 步驟 3｜本地確定性開獎（Zero-Latency Roll & Pick）
   block  = HMAC-SHA512(key = server_seed, message = "{client_seed}:{nonce}:{floor(draw / 16)}")
@@ -139,9 +116,9 @@ node bin/cardz-rng.mjs audit-packet \
 
 ---
 
-## 支援的抽獎與升級模式（共 13 種）
+## 支援的抽獎與升級模式
 
-- **加權與區間抽獎（`Pick` 模式）**：支援福袋（Lucky Bag）、Oripa 線上抽卡包與一番賞（Ichiban Kuji）。同樣適用於盲盒、扭蛋、轉蛋、多卡包開卡、拆盒分隊與活動抽選。
+- **加權與區間抽獎（`Pick` 模式）**：支援福袋（Lucky Bag）、Oripa 線上抽卡包與盲盒。同樣適用於扭蛋、轉蛋、多卡包開卡與活動抽選。
 - **門檻判定（`Threshold` 模式）**：支援卡牌升級（Card Upgrade）與強化（Enhancement）。系統以精確分數計算門檻 `floor(投入市值 × (1 − 平台邊際) × 2^32 ÷ 目標市值)`，並在 CARDZ 上透過 Sui PTB 每小時寫入 Sui 主網。
 
 ---

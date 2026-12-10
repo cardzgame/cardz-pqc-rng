@@ -67,7 +67,7 @@ def roll(
 
 
 def pick(r: int, weights: Sequence[int]) -> int:
-    """Weighted prize pick for Lucky Bags, Oripa, Ichiban Kuji, Gacha, and Blind Boxes."""
+    """Weighted prize pick for Lucky Bags, Oripa, Gacha, Blind Boxes, and Pack Opening."""
     if not weights:
         raise ValueError("weights must not be empty")
     total = sum(weights)

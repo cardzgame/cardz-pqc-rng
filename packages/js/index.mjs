@@ -126,7 +126,7 @@ export function roll(serverSeed, clientSeed, nonce, draw = 0, version = 2) {
 }
 
 /**
- * Weighted prize selection for Lucky Bags (福袋), Oripa, Ichiban Kuji, Gacha,
+ * Weighted prize selection for Lucky Bags (福袋), Oripa, Gacha,
  * Blind Boxes, Pack Opening, and Raffles.
  * Uses pure BigInt integer math — zero floating-point drift, zero modulo bias.
  *

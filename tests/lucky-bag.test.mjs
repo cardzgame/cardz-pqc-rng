@@ -57,22 +57,23 @@ test("LuckyBagSession commit -> draw -> reveal -> independent audit", () => {
   assert.match(audit.aiAuditPacket, /hashlib\.sha512/);
 });
 
-test("LuckyBagSession depleting Ichiban Kuji mode updates remaining counts cleanly", () => {
+test("LuckyBagSession multi-card pack draw derives consecutive indices in one Spec v2 block", () => {
+  const v2 = vectors.spec_v2;
   const session = new LuckyBagSession({
-    title: "Mini Kuji",
-    depleteInventory: true,
+    title: "5-Card Graded Pack",
+    serverSeed: v2.server_seed,
     tiers: [
-      { label: "A", weight: 1, inventory: 1 },
-      { label: "B", weight: 2, inventory: 2 },
+      { label: "S-Tier", weight: 1 },
+      { label: "A-Tier", weight: 4 },
+      { label: "B-Tier", weight: 20 },
+      { label: "C-Tier", weight: 75 },
     ],
   });
 
-  const r1 = session.draw({ clientSeed: "Alice", nonce: 1 });
-  const r2 = session.draw({ clientSeed: "Alice", nonce: 2 });
-  const r3 = session.draw({ clientSeed: "Alice", nonce: 3 });
-
-  assert.equal(r1.weights.reduce((a, b) => a + b, 0), 3);
-  assert.equal(r2.weights.reduce((a, b) => a + b, 0), 2);
-  assert.equal(r3.weights.reduce((a, b) => a + b, 0), 1);
-  assert.throws(() => session.draw({ clientSeed: "Alice", nonce: 4 }), /sold out/i);
+  const pulls = session.draw({ clientSeed: v2.client_seed, nonce: 1, drawCount: 5, orderId: "PK-1" });
+  assert.equal(pulls.length, 5);
+  assert.equal(pulls[0].draw, 0);
+  assert.equal(pulls[0].roll, "2745810011");
+  assert.equal(pulls[4].draw, 4);
+  assert.deepEqual(pulls[4].weights, [1, 4, 20, 75]);
 });

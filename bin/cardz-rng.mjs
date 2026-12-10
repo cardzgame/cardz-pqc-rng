@@ -108,13 +108,11 @@ function cmdLuckyBag(flags) {
   const labels = (flags.labels || "S-Tier PSA 10 Grail|A-Tier Vintage Slab|B-Tier Modern Slab|C-Tier Collector Pack").split("|");
   const clientSeed = flags["client-seed"] || "CollectorSeed2026";
   const count = Number(flags.count || 3);
-  const deplete = Boolean(flags.deplete);
 
   const session = new LuckyBagSession({
     title: flags.title || "CARDZ x Sui Post-Quantum Lucky Bag",
     tiers: weights.map((w, i) => ({ label: labels[i] || `Tier ${i}`, weight: w })),
     serverSeed: flags["server-seed"],
-    depleteInventory: deplete,
   });
 
   const commit = session.getCommitment();
@@ -276,7 +274,7 @@ switch (cmd) {
 
 Usage:
   cardz-rng vectors
-  cardz-rng lucky-bag [--weights 1,4,20,75] [--labels "S|A|B|C"] [--client-seed MySeed] [--count 3] [--deplete]
+  cardz-rng lucky-bag [--weights 1,4,20,75] [--labels "S|A|B|C"] [--client-seed MySeed] [--count 3]
   cardz-rng verify --server-seed <seed> --client-seed <seed> --nonce <n> [--draw 0] [--weights 1,4,20,75] [--v 2]
   cardz-rng batch-verify --server-seed <seed> --client-seed <seed> --from 1 --to 10 [--weights 1,4,20,75]
   cardz-rng audit-packet --server-seed <seed> --client-seed <seed> --nonce <n> [--weights 1,4,20,75]`);

@@ -67,7 +67,7 @@ function fv_upgrade_threshold(string $inputValue, string $targetPrice, string $e
 }
 
 /**
- * Pick mode (Lucky Bag / Oripa / Ichiban Kuji / Gacha / Blind Box).
+ * Pick mode (Lucky Bag / Oripa / Gacha / Blind Box / Pack Opening).
  * Note: keep sum($weights) < 2^31 for native 64-bit int; otherwise use GMP/bcmath.
  */
 function fv_pick(int $roll, array $weights): int

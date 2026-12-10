@@ -1,5 +1,5 @@
 /**
- * High-level Lucky Bag (福袋) / Oripa / Blind Box / Ichiban Kuji session engine
+ * High-level Lucky Bag (福袋) / Oripa / Blind Box / Gacha / Pack Opening engine
  * powered by CARDZ x Sui Post-Quantum Verifiable RNG (Spec v2).
  *
  * Demonstrates the full 4-phase provably fair lifecycle:
@@ -23,18 +23,16 @@ export class LuckyBagSession {
   /**
    * @param {{
    *   title: string,
-   *   tiers: Array<{ label: string, weight: number, inventory?: number }>,
+   *   tiers: Array<{ label: string, weight: number }>,
    *   serverSeed?: string,
-   *   depleteInventory?: boolean,
    *   pqSeal?: { pqTs: number, pqPub: string, pqSig: string } | null
    * }} config
    */
-  constructor({ title, tiers, serverSeed, depleteInventory = false, pqSeal = null }) {
+  constructor({ title, tiers, serverSeed, pqSeal = null }) {
     if (!Array.isArray(tiers) || tiers.length === 0) {
       throw new Error("LuckyBagSession requires at least one prize tier");
     }
     this.title = title;
-    this.depleteInventory = Boolean(depleteInventory);
     this._serverSeed = serverSeed || generateServerSeed();
     this.serverSeedHash = seedHash(this._serverSeed, 2);
     this.pqSeal = pqSeal;
@@ -42,7 +40,6 @@ export class LuckyBagSession {
     this.tiers = tiers.map((t) => ({
       label: String(t.label),
       weight: Number(t.weight),
-      remaining: Number(t.inventory ?? t.weight),
     }));
     this.records = [];
   }
@@ -54,12 +51,12 @@ export class LuckyBagSession {
     return {
       spec: "v2",
       title: this.title,
-      mode: this.depleteInventory ? "ichiban-kuji-depleting" : "fixed-weight-lucky-bag",
+      mode: "weighted-lucky-bag",
       serverSeedHash: this.serverSeedHash,
       pqSeal: this.pqSeal,
       tiers: this.tiers.map((t) => ({
         label: t.label,
-        weight: this.depleteInventory ? t.remaining : t.weight,
+        weight: t.weight,
       })),
     };
   }
@@ -77,29 +74,27 @@ export class LuckyBagSession {
       throw new RangeError("nonce must be a non-negative integer");
     }
 
+    const weights = this.tiers.map((t) => t.weight);
+    const labels = this.tiers.map((t) => t.label);
+    if (weights.reduce((a, b) => a + b, 0) <= 0) {
+      throw new Error("Prize pool weights must sum to more than 0");
+    }
+
     const pulls = [];
     for (let drawIndex = 0; drawIndex < drawCount; drawIndex++) {
-      const weights = this.tiers.map((t) => (this.depleteInventory ? t.remaining : t.weight));
-      const labels = this.tiers.map((t) => t.label);
-      const total = weights.reduce((a, b) => a + b, 0);
-      if (total <= 0) throw new Error("Prize pool is sold out");
-
       const r = roll(this._serverSeed, clientSeed, nonce, drawIndex, 2);
       const prizeIndex = pick(r, weights);
-      if (this.depleteInventory) {
-        this.tiers[prizeIndex].remaining -= 1;
-      }
 
       const record = {
         orderId,
         specVersion: 2,
-        gameType: this.depleteInventory ? "Ichiban Kuji" : "Lucky Bag",
+        gameType: "Lucky Bag",
         serverSeedHash: this.serverSeedHash,
         clientSeed,
         nonce,
         draw: drawIndex,
-        weights,
-        labels,
+        weights: [...weights],
+        labels: [...labels],
         roll: r.toString(),
         prizeIndex,
         prizeLabel: labels[prizeIndex],
