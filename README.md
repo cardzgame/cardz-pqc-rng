@@ -1,9 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/header-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/brand/header-light.svg" />
-    <img src="assets/brand/header-light.svg" alt="CARDZ × Sui — Post-Quantum Verifiable RNG (Spec v2)" width="100%" />
-  </picture>
+  <img src="assets/brand/hero-banner.jpg" alt="CARDZ × Sui — Post-Quantum Verifiable Fairness Standard (Spec v2)" width="100%" />
 </p>
 
 <p align="center">
